@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack — Finansal Takip Paneli</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-dot"></span>
+            FinTrack
+        </div>
+        <div class="topbar-right">
+            <div class="month-label" id="monthLabel">—</div>
+            <button class="theme-btn" id="themeToggle" title="Tema değiştir">🌙</button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="stats-row">
+            <div class="stat-card balance">
+                <div class="stat-label">Net Bakiye</div>
+                <div class="stat-value" id="statBalance">₺0</div>
+                <div class="stat-sub" id="statTxCount">0 işlem</div>
+            </div>
+
+            <div class="stat-card income">
+                <div class="stat-label">Toplam Gelir</div>
+                <div class="stat-value" id="statIncome">₺0</div>
+                <div class="stat-sub" id="statIncomeCount">0 kayıt</div>
+            </div>
+
+            <div class="stat-card expense">
+                <div class="stat-label">Toplam Gider</div>
+                <div class="stat-value" id="statExpense">₺0</div>
+                <div class="stat-sub" id="statExpenseCount">0 kayıt</div>
+            </div>
+
+        </div>
+
+        <div class="card form-card">
+            <div class="card-title"><span class="card-title-dot"></span>İşlem Ekle</div>
+            <div class="type-toggle">
+                <button class="type-btn active-income" id="btnIncome" onclick="setType('income')">▲ Gelir</button>
+                <button class="type-btn" id="btnExpense" onclick="setType('expense')">▼ Gider</button>
+            </div>
+
+            <div class="form-group">
+                <label>Açıklama</label>
+                <input type="text" id="txDesc" placeholder="ör. Maaş, Market…" maxlength="50">
+            </div>
+
+            <div class="form-group">
+                <label>Tutar (₺)</label>
+                <input type="number" id="txAmount" placeholder="0.00" min="0" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="txCat">
+                    <option value="Genel">📦 Genel</option>
+                    <option value="Maaş">💼 Maaş</option>
+                    <option value="Market">🛒 Market</option>
+                    <option value="Fatura">💡 Fatura</option>
+                    <option value="Kira">🏠 Kira</option>
+                    <option value="Ulaşım">🚗 Ulaşım</option>
+                    <option value="Sağlık">❤️ Sağlık</option>
+                    <option value="Eğlence">🎉 Eğlence</option>
+                    <option value="Yatırım">📈 Yatırım</option>
+                    <option value="Diğer">✨ Diğer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tarih</label>
+                <input type="date" id="txDate">
+            </div>
+
+            <button class="add-btn" onclick="addTransaction()">+ Ekle</button>
+
+        </div>
+
+        <div class="card chart-line">
+            <div class="card-title"><span class="card-title-dot"></span>Son 7 Gün Akışı</div>
+            <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+        </div>
+
+        <div class="card chart-doughnut">
+            <div class="card-title"><span class="card-title-dot"></span>Dağılım</div>
+            <div class="chart-wrap"><canvas id="doughnutChart"></canvas></div>
+        </div>
+
+        <div class="card chart-bar">
+            <div class="card-title"><span class="card-title-dot"></span>Kategori Bazlı Gider</div>
+            <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+        </div>
+
+        <div class="card list-card">
+            <div class="list-header">
+                <div class="card-title" style="margin-bottom:0"><span class="card-title-dot"></span>İşlemler</div>
+                <button class="clear-btn" onclick="clearAll()">Tümünü Sil</button>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="setFilter('all',this)">Tümü</button>
+                <button class="filter-tab" onclick="setFilter('income',this)">Gelir</button>
+                <button class="filter-tab" onclick="setFilter('expense',this)">Gider</button>
+            </div>
+
+            <div class="tx-list" id="txList"></div>
+
+        </div>
+
+    </main>
+
+    <script src="js/state.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
